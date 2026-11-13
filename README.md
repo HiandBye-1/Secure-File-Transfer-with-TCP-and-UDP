@@ -9,7 +9,7 @@
 1. Clone the repository:
 
 ```bash
-git clone  https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git 
+git clone https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git 
 cd Secure-File-Transfer-with-TCP-and-UDP
 ```
 
