@@ -9,8 +9,8 @@
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd SecureFileTransfer
+git clone  https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git 
+cd Secure-File-Transfer-with-TCP-and-UDP
 ```
 
 2. Compile the project:
