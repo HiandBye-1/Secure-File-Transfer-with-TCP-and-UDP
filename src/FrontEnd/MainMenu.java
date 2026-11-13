@@ -26,9 +26,10 @@ public class MainMenu {
             System.out.println("File Path: Not Set");
             System.out.println("--------------------");
             System.out.println("What port would you like to use? ");
-            System.out.println("-> ");
+            System.out.print("-> ");
             try{
                 int port = in.nextInt();
+                System.out.println();
                 if(Validation.isGoodPort(port)){
                     config.setPort(port);
                     in.nextLine();
@@ -67,9 +68,10 @@ public class MainMenu {
                     System.out.println("Port:      " + config.getPort() );
                     System.out.println("File Path: Not Set");
                     System.out.println("--------------------");
-                    System.out.print("What file path would you like to use?(absolute path): ");
-                    System.out.println("-> ");
+                    System.out.println("What file path would you like to use?(absolute path): ");
+                    System.out.print("->");
                     String filePath = in.nextLine();
+                    System.out.println();
 
                     if(Validation.isGoodFilePath(filePath)){
                         config.setFilePath(filePath);
@@ -101,9 +103,10 @@ public class MainMenu {
                 System.out.println("1. UDP file transfer");
                 System.out.println("2. TCP file transfer");
                 System.out.println("3. Exit");
-                System.out.println("-> ");
+                System.out.print("-> ");
                 try{
                     int option = in.nextInt(); 
+                    System.out.println();
                     switch(option){
                         case 1:
                             clearScreen();

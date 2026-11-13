@@ -16,13 +16,13 @@ cd Secure-File-Transfer-with-TCP-and-UDP
 2. Compile the project:
 
 ```bash
-javac -d out src/frontend/MainMenu.java src/util/*.java
+javac -d out src/FrontEnd/MainMenu.java src/util/*.java
 ```
 
 3. Run the main menu:
 
 ```bash
-java -cp out frontend.MainMenu
+java -cp out FrontEnd.MainMenu
 ```
 
 ## Usage
