@@ -1,4 +1,4 @@
-# Secure-File-Transfer-with-TCP-and-UDP# Secure File Transfer
+# Secure File Transfer
 
 ## Requirements
 - Java JDK 25 or later
@@ -9,27 +9,35 @@
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git 
+git clone https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git
 cd Secure-File-Transfer-with-TCP-and-UDP
 ```
 
 2. Compile the project:
 
 ```bash
-javac -d out src/FrontEnd/MainMenu.java src/util/*.java
+javac -d out src/frontend/*.java src/util/*.java src/udp/*.java src/tcp/*.java src/protocol/*.java src/security/*.java
 ```
 
-3. Run the main menu:
+## Running
+
+Start the server in Terminal 1:
 
 ```bash
-java -cp out FrontEnd.MainMenu
+java -cp out frontend.ServerLauncher
+```
+
+Start the client in Terminal 2:
+
+```bash
+java -cp out frontend.MainMenu
 ```
 
 ## Usage
+- Select TCP or UDP.
+- Default port: `5000`.
+- Default destination folder: `received`.
+- UDP requires the same passphrase on both client and server.
+- Use `localhost` for local testing.
 
-1. Enter the server port.
-2. Enter the file path you want to transfer.
-3. Select TCP or UDP.
-4. Follow the menu instructions.
-
-**Note:** The current development setup uses `localhost` for testing on the same computer. TCP and UDP transfer functionality will be available as their implementations are integrated.
+**Note:** TCP and UDP integration is still in progress.
