@@ -4,7 +4,7 @@ package FrontEnd;
 import java.util.Scanner;
 import util.Validation;
 import util.ServerConfig;
-import java.util.InputMismatchException;
+import udp.UdpClient;
 
 public class MainMenu {
 
@@ -28,22 +28,21 @@ public class MainMenu {
             System.out.println("What port would you like to use? ");
             System.out.print("-> ");
             try{
-                int port = in.nextInt();
+                String answer = in.nextLine();
+                int port = Integer.parseInt(answer);
+
                 System.out.println();
                 if(Validation.isGoodPort(port)){
                     config.setPort(port);
-                    in.nextLine();
                     secondPage(config, in);
                     break;
                 }else{
                     System.out.println("Press enter to continue.");
                     in.nextLine();
-                    in.nextLine();
                 }
-            }catch(InputMismatchException e){
+            }catch(NumberFormatException e){
                 System.out.println("\nPlease enter a number for port.");
                 System.out.println("Press enter to continue.");
-                in.nextLine();
                 in.nextLine();
 
             }
@@ -105,16 +104,18 @@ public class MainMenu {
                 System.out.println("3. Exit");
                 System.out.print("-> ");
                 try{
-                    int option = in.nextInt(); 
+                    String option = in.nextLine(); 
+                    int choice = Integer.parseInt(option);
                     System.out.println();
-                    switch(option){
+                    switch(choice){
                         case 1:
                             clearScreen();
-                            //YOUR UDP ENTRY POINT GOES HERE// USE SERVERCONFIG FOR YOUR HOST AND PORT
+                            //YOUR UDP CLIENT ENTRY POINT GOES HERE
+                            // for example UdpClient.run(config, in);
                             break;
                         case 2:
                             clearScreen();
-                            //YOUR TCP ENTRY POINT GOES HERE// USE SERVERCONFIG FOR YOUR HOST AND PORT
+                            //YOUR TCP CLIENT ENTRY POINT GOES HERE// USE SERVERCONFIG FOR YOUR HOST AND PORT
                             break;
                         case 3:
                             end = false;
@@ -123,13 +124,11 @@ public class MainMenu {
                             System.out.println("Please enter a number between 1 and 3.");
                             System.out.println("Press enter to continue.");
                             in.nextLine();
-                            in.nextLine();
                     };
 
-                }catch(InputMismatchException e){
+                }catch(NumberFormatException e){
                     System.out.println("Please enter a number as an option.");
                     System.out.println("Press enter to continue.");
-                    in.nextLine();
                     in.nextLine();
                 }
             }

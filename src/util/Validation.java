@@ -34,5 +34,39 @@ public class Validation {
     }
 
     return true;
+    }
+
+    public static boolean isGoodDirectory(String folderPath) {
+
+    if (folderPath == null || folderPath.isBlank()) {
+        System.out.println("Folder path cannot be empty.");
+        return false;
+    }
+
+    File folder = new File(folderPath);
+
+    try {
+        // Create directory if it doesn't exist
+        if (!folder.exists() && !folder.mkdirs()) {
+        System.out.println("Could not create destination folder.");
+        return false;
+        }       
+
+        if (!folder.isDirectory()) {
+            System.out.println("Path must point to a directory.");
+            return false;
+        }
+
+        if (!folder.canWrite()) {
+            System.out.println("Directory is not writable.");
+            return false;
+        }
+
+        return true;
+
+    } catch (SecurityException e) {
+        System.out.println("Permission denied: " + e.getMessage());
+        return false;
+    }
 }
 }

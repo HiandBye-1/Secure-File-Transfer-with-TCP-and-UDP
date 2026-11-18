@@ -3,8 +3,8 @@ package util;
 public class ServerConfig {
 
     private final String host = "localhost";
-    int port;
-    String filePath;
+    private int port = 5000;
+    private String filePath;
 
     public String getHost() {
         return host;
