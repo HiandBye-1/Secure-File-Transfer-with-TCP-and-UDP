@@ -3,6 +3,7 @@ package FrontEnd;
 
 import java.util.Scanner;
 import util.Validation;
+import udp.UdpReceiver;
 
 
 public class ServerLauncher {
@@ -108,8 +109,12 @@ public class ServerLauncher {
                     System.out.println("Starting UDP server...");
 
                     try {
-                        // UDP SERVER ENTRY POINT
-                        // Inputs: port, folder, passphrase;
+                        UdpReceiver server = UdpReceiver.start(port, folder, passphrase);
+                        System.out.println("UDP server is running.");
+                        System.out.println("Press Enter to stop the server.");
+                        in.nextLine();
+
+                        server.stop();
 
                     } catch (Exception e) {
                         System.out.println("UDP server error: " + e.getMessage());

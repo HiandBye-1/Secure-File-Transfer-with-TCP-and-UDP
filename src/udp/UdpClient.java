@@ -9,8 +9,7 @@ public class UdpClient {
     public static void run(ServerConfig config, Scanner in) {
         System.out.println("UDP FILE TRANSFER");
         System.out.println("Sending " + config.getFilePath() + " to " + config.getHost() + ":" + config.getPort());
-        System.out.print("Shared passphrase -> ");
-        in.nextLine();                         // clear the newline left by nextInt()
+        System.out.print("Shared passphrase -> ");                       // clear the newline left by nextInt()
         String passphrase = in.nextLine();
         try {
             String summary = UdpSender.send(Paths.get(config.getFilePath()), config.getHost(), config.getPort(), passphrase);

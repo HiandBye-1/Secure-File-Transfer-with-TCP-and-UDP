@@ -110,8 +110,7 @@ public class MainMenu {
                     switch(choice){
                         case 1:
                             clearScreen();
-                            //YOUR UDP CLIENT ENTRY POINT GOES HERE
-                            // for example UdpClient.run(config, in);
+                            UdpClient.run(config, in);
                             break;
                         case 2:
                             clearScreen();
