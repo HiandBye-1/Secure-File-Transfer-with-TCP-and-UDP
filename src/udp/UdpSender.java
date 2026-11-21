@@ -88,12 +88,13 @@ public class UdpSender {
                         }
                         return;
                     }
-                    // ACK for an older packet (duplicate): keep waiting
+                    // ACK for an older packet (late or duplicate): keep waiting
                 }
             } catch (SocketTimeoutException e) {
                 retransmissions++;
             }
         }
-        throw new IOException("no ACK for packet " + seq + " after " + MAX_TRIES + " tries");
+        throw new IOException("no ACK for packet " + seq + " after " + MAX_TRIES
+                + " tries; the server may be down or the passphrase may be wrong");
     }
 }
