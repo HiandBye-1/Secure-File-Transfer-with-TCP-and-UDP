@@ -77,6 +77,15 @@ The two SHA-256 hash values should be identical. If they differ, the received fi
 
 ## Project Status
 
+## Running Automated Tests
+
+Run the JUnit 5 test suite (UDP security, UDP reliability/fault injection, protocol models, and input validation) from the repository root:
+
+```bash
+chmod +x scripts/run_tests.sh
+./scripts/run_tests.sh
+
+**Note:** TCP and UDP integration is still in progress.
 - UDP implementation and frontend integration: In testing.
 - TCP implementation and integration: In progress.
 - Automated testing and network performance evaluation: Pending.
