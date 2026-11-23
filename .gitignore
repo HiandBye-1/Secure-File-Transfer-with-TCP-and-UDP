@@ -1,1 +1,6 @@
 out/
+received/
+results/test-reports/
+.vscode/
+.DS_Store
+._*

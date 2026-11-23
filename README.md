@@ -40,4 +40,12 @@ java -cp out frontend.MainMenu
 - UDP requires the same passphrase on both client and server.
 - Use `localhost` for local testing.
 
+## Running Automated Tests
+
+Run the JUnit 5 test suite (UDP security, UDP reliability/fault injection, protocol models, and input validation) from the repository root:
+
+```bash
+chmod +x scripts/run_tests.sh
+./scripts/run_tests.sh
+
 **Note:** TCP and UDP integration is still in progress.
