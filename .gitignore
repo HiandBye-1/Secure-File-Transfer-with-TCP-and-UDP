@@ -1,8 +1,8 @@
 out/
-received/
+received/*
+!received/.gitkeep
 results/test-reports/
+results/logs/
 .vscode/
 .DS_Store
 ._*
-receive/*
-!received/.gitkeep

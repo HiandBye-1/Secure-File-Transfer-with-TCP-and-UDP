@@ -89,11 +89,11 @@ public class UdpCryptoSecurityTest {
             byte[] bogusData = crypto.encrypt(2002L, UdpCrypto.DATA, 1, new byte[] {1, 2, 3, 4});
             sock.send(new DatagramPacket(bogusData, bogusData.length, lo, receiver.getPort()));
 
-            assertTrue(receiver.waitForLog("Dropped a packet from an unknown session (replay)", 2_000));
+            assertTrue(receiver.waitForLog("Dropped a packet from an unknown session (replay or expired)", 2_000));
             assertFalse(Files.exists(tempDir.resolve("old.bin")));
         }
     }
-
+    
     @Test
     void receiverRejectsSha256MismatchAndDoesNotSaveFile(@TempDir Path tempDir) throws Exception {
         UdpCrypto crypto = new UdpCrypto(PASS);
