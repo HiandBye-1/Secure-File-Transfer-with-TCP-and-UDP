@@ -20,6 +20,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
+import util.StructuredLogger;
+import util.TransferRecord;
+
 /**
  * UDP server. Receives files from any number of clients at the same time and
  * saves them to a folder.
@@ -41,13 +44,19 @@ public class UdpReceiver {
 
     /** State of one client's transfer. */
     private static class Session {
+        long sessionId;
         String fileName;
+        long fileSize;
         Path partFile;
         RandomAccessFile out;
         int totalChunks;
         BitSet received;
         byte endStatus = -1;   // -1 = not finished, 0 = saved, 1 = hash mismatch
         long lastActive;
+        long transferStartMs;
+        long wireBytesReceived;
+        long wireBytesSent;
+        int duplicatePackets;
     }
 
     private final DatagramSocket socket;
@@ -55,6 +64,9 @@ public class UdpReceiver {
     private final UdpCrypto crypto;
     private final Map<Long, Session> sessions = new HashMap<>();
     private final Set<Long> finishedSessions = new HashSet<>();   // ids that may never start again
+    private final StructuredLogger logger = StructuredLogger.fromEnvironment();
+    private int tamperedRejected = 0;
+    private int replayedRejected = 0;
 
     private UdpReceiver(int port, Path folder, String passphrase) throws Exception {
         this.socket = new DatagramSocket(port);
@@ -118,6 +130,9 @@ public class UdpReceiver {
         UdpCrypto.Packet p = crypto.decrypt(in.getData(), in.getLength());
         if (p == null) {
             System.out.println("Dropped a packet that failed authentication (tampered or wrong key)");
+            tamperedRejected++;
+            safeLogEvent(logger, "UDP", "SERVER", "",
+            "TAMPERED_OR_AUTH_FAILED", Map.of("bytes", in.getLength()));  
             return;
         }
 
@@ -125,12 +140,16 @@ public class UdpReceiver {
         if (s == null) {
             if (p.type != UdpCrypto.START) {
                 System.out.println("Dropped a packet from an unknown session (replay or expired)");
+                replayedRejected++;
+                safeLogEvent(logger, "UDP", "SERVER", String.valueOf(p.sessionId),
+                "UNKNOWN_SESSION_REPLAY_REJECTED", Map.of("seq", p.seq));
                 return;
             }
             s = startSession(p, client);
             if (s == null) return;
         }
         s.lastActive = System.currentTimeMillis();
+        s.wireBytesReceived += in.getLength();
 
         byte status = 0;
         if (p.type == UdpCrypto.DATA) {
@@ -138,6 +157,10 @@ public class UdpReceiver {
             if (index < 0 || index >= s.totalChunks || s.out == null) return;
             if (s.received.get(index)) {
                 System.out.println("Duplicate packet " + p.seq + " ignored");
+                s.duplicatePackets++;
+                safeLogEvent(logger, "UDP", "SERVER", String.valueOf(s.sessionId),
+                "DUPLICATE_PACKET_IGNORED", Map.of("seq", p.seq));
+
             } else {
                 s.out.seek((long) index * UdpCrypto.CHUNK_SIZE);   // its own place in the file
                 s.out.write(p.data);
@@ -154,6 +177,7 @@ public class UdpReceiver {
 
         byte[] ack = crypto.encrypt(p.sessionId, UdpCrypto.ACK, p.seq, new byte[] {status});
         socket.send(new DatagramPacket(ack, ack.length, client));
+        s.wireBytesSent += ack.length;
     }
 
     private Session startSession(UdpCrypto.Packet p, SocketAddress client) throws IOException {
@@ -163,17 +187,24 @@ public class UdpReceiver {
         if (finishedSessions.contains(p.sessionId)
                 || Math.abs(System.currentTimeMillis() - sentAt) > MAX_START_AGE_MS) {
             System.out.println("Dropped an old START packet (replay)");
+            replayedRejected++;
+            safeLogEvent(logger, "UDP", "SERVER", String.valueOf(p.sessionId),
+            "STALE_START_REPLAY_REJECTED",
+            Map.of("age_ms", Math.abs(System.currentTimeMillis() - sentAt)));
             return null;
         }
         String name = Paths.get(new String(p.data, 16, p.data.length - 16, StandardCharsets.UTF_8))
                 .getFileName().toString();   // strip any folders from the name
 
         Session s = new Session();
+        s.sessionId = p.sessionId;
         s.fileName = name;
+        s.fileSize = size;
         s.totalChunks = (int) ((size + UdpCrypto.CHUNK_SIZE - 1) / UdpCrypto.CHUNK_SIZE);
         s.received = new BitSet(s.totalChunks);
         s.partFile = folder.resolve(name + "." + Long.toHexString(p.sessionId) + ".part");
         s.out = new RandomAccessFile(s.partFile.toFile(), "rw");
+        s.transferStartMs = System.currentTimeMillis();
         sessions.put(p.sessionId, s);
         System.out.println("Receiving " + name + " (" + size + " bytes) from " + client);
         return s;
@@ -188,7 +219,8 @@ public class UdpReceiver {
         } catch (Exception e) {
             throw new IOException(e);
         }
-        if (MessageDigest.isEqual(hash, expectedHash)) {
+        boolean hashMatches = MessageDigest.isEqual(hash, expectedHash);
+        if (hashMatches) {
             Path target = folder.resolve(s.fileName);
             for (int i = 1; Files.exists(target); i++) target = folder.resolve(i + "_" + s.fileName);
             Files.move(s.partFile, target);
@@ -199,6 +231,25 @@ public class UdpReceiver {
             s.endStatus = 1;
             System.out.println("SHA-256 mismatch, " + s.fileName + " discarded");
         }
+        safeLogTransfer(logger, TransferRecord.builder("UDP", "SERVER")
+                .sessionId(String.valueOf(s.sessionId))
+                .fileName(s.fileName)
+                .fileSizeBytes(s.fileSize)
+                .wireBytesSent(s.wireBytesSent)
+                .wireBytesReceived(s.wireBytesReceived)
+                .transferTimeMs(System.currentTimeMillis() - s.transferStartMs)
+                .duplicatePackets(s.duplicatePackets)
+                .tamperedRejected(tamperedRejected)
+                .replayedRejected(replayedRejected)
+                .status(hashMatches ? "SUCCESS" : "FAILED_CLEANLY")
+                .sha256Expected(StructuredLogger.toHex(expectedHash))
+                .sha256Actual(StructuredLogger.toHex(hash))
+                .hashMatch(hashMatches)
+                .errorMessage(hashMatches ? "" : "SHA-256 mismatch")
+                .build());
+        tamperedRejected = 0;
+        replayedRejected = 0;
+        
     }
 
     /** Ends sessions that went quiet: interrupted ones are cleaned up, finished ones forgotten. */
@@ -210,8 +261,23 @@ public class UdpReceiver {
             boolean done = s.endStatus >= 0;
             if (now - s.lastActive < (done ? LINGER_MS : IDLE_TIMEOUT_MS)) continue;
             if (!done) {
-                System.out.println("Transfer of " + s.fileName + " interrupted ("
-                        + s.received.cardinality() + "/" + s.totalChunks + " chunks); partial file deleted");
+                String msg = "Transfer of " + s.fileName + " interrupted ("
+                        + s.received.cardinality() + "/" + s.totalChunks + " chunks); partial file deleted";
+                System.out.println(msg);
+                safeLogTransfer(logger, TransferRecord.builder("UDP", "SERVER")
+                        .sessionId(String.valueOf(s.sessionId))
+                        .fileName(s.fileName)
+                        .fileSizeBytes(s.fileSize)
+                        .wireBytesSent(s.wireBytesSent)
+                        .wireBytesReceived(s.wireBytesReceived)
+                        .transferTimeMs(now - s.transferStartMs)
+                        .duplicatePackets(s.duplicatePackets)
+                        .tamperedRejected(tamperedRejected)
+                        .replayedRejected(replayedRejected)
+                        .status("FAILED_CLEANLY")
+                        .hashMatch(false)
+                        .errorMessage(msg)
+                        .build());
                 discard(s);
             }
             finishedSessions.add(e.getKey());
@@ -228,4 +294,21 @@ public class UdpReceiver {
         }
         s.out = null;
     }
+        private static void safeLogTransfer(StructuredLogger logger, TransferRecord record) {
+            try {
+                logger.logTransfer(record);
+            } catch (IOException logErr) {
+                System.err.println("StructuredLogger warning: " + logErr.getMessage());
+            }
+        }
+    
+        private static void safeLogEvent(StructuredLogger logger, String protocol, String role,
+                                         String sessionId, String eventType, Map<String, Object> details) {
+            try {
+                logger.logEvent(protocol, role, sessionId, eventType, details);
+            } catch (IOException logErr) {
+                System.err.println("StructuredLogger warning: " + logErr.getMessage());
+            }
+        }
+    
 }
