@@ -6,3 +6,4 @@ results/logs/
 .vscode/
 .DS_Store
 ._*
+results/experiments/
