@@ -1,0 +1,33 @@
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: sft-server
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ..:/workspace
+    networks:
+      - testbed
+    command: ["sleep", "infinity"]
+
+  client:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: sft-client
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ..:/workspace
+    networks:
+      - testbed
+    depends_on:
+      - server
+    command: ["sleep", "infinity"]
+
+networks:
+  testbed:
+    driver: bridge
+    internal: true
