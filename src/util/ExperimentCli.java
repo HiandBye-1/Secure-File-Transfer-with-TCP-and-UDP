@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 import java.util.Random;
 import udp.UdpCrypto;
 import udp.UdpSender;
+import tcp.TcpSender;
 
 /**
  * Non-interactive CLI entry point for automated tc netem experiments.
@@ -48,8 +49,12 @@ public class ExperimentCli {
                 System.out.println("UDP_OK: " + summary);
             }
             case "tcp-send" -> {
-                System.err.println("TCP mode is pending src/client and src/server implementation.");
-                System.exit(3);
+                if (args.length != 4 && args.length != 5) {
+                    printUsage();
+                    System.exit(2);
+                }
+                String summary = TcpSender.send(Paths.get(args[3]), args[1], Integer.parseInt(args[2]));
+                System.out.println("TCP_OK: " + summary);
             }
             case "security-probe" -> {
                 if (args.length != 4) {
