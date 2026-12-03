@@ -5,6 +5,7 @@ import java.util.Scanner;
 import util.Validation;
 import util.ServerConfig;
 import udp.UdpClient;
+import tcp.TcpClient;
 
 public class MainMenu {
 
@@ -180,8 +181,7 @@ public class MainMenu {
 
                     case 2:
                         clearScreen();
-                        // TCP CLIENT ENTRY POINT
-                        // USE SERVERCONFIG FOR HOST AND PORT
+                        TcpClient.run(config, in);
                         break;
 
                     case 3:
