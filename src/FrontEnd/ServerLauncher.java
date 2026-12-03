@@ -4,6 +4,7 @@ package FrontEnd;
 import java.util.Scanner;
 import util.Validation;
 import udp.UdpReceiver;
+import tcp.TcpReceiver;
 
 
 public class ServerLauncher {
@@ -125,8 +126,7 @@ public class ServerLauncher {
                     clearScreen();
                     System.out.println("Starting TCP server...");
 
-                    // TCP SERVER ENTRY POINT
-                    // Inputs: port and folder
+                    import tcp.TcpReceiver;
 
                 }
 
