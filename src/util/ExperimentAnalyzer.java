@@ -36,6 +36,7 @@ public class ExperimentAnalyzer {
             "TC3_CELLULAR",
             "TC4_OUTAGE_3S",
             "TC5_COMPETING_TCP",
+            "TC7_BW_CHANGE",
             "TC6_SECURITY_ISOLATED"
     );
 
@@ -583,6 +584,7 @@ public class ExperimentAnalyzer {
             case "TC3_CELLULAR": return "TC3: Cellular";
             case "TC4_OUTAGE_3S": return "TC4: 3s Outage";
             case "TC5_COMPETING_TCP": return "TC5: +TCP Flow";
+            case "TC7_BW_CHANGE": return "TC7: BW Drop";
             default: return tc;
         }
     }

@@ -227,7 +227,30 @@ for rep in $(seq 1 "$REPS"); do
     echo "${run_id}_tcp,TC5_COMPETING_TCP,wifi_competing_tcp,TCP,${comp_mbps},${comp_bytes:-0}" >> "$COMPETING_CSV"
   fi
 done
-
+# TC7: Sudden bandwidth drop mid-transfer (WiFi 30 Mbit/s -> 1 Mbit/s)
+for rep in $(seq 1 "$REPS"); do
+  run_id="TC7_BW_CHANGE_rep${rep}"
+  seed=$((400 + rep))
+  echo "  -> ${run_id} (wifi 30mbit -> 1mbit mid-transfer)"
+  ./scripts/netem_profile.sh wifi "$seed"
+  if [[ "$MODE" == "udp" || "$MODE" == "both" ]]; then
+    start_udp_server "$run_id" "TC7_BW_CHANGE" "wifi_to_1mbit"
+    run_udp_transfer "$run_id" "TC7_BW_CHANGE" "wifi_to_1mbit" &
+    client_pid=$!
+    sleep 1.5
+    ./scripts/netem_profile.sh bw_low "$seed"
+    wait "$client_pid" || true
+  fi
+  if [[ "$MODE" == "tcp" || "$MODE" == "both" ]]; then
+    ./scripts/netem_profile.sh wifi "$seed"
+    start_tcp_server "${run_id}_tcp" "TC7_BW_CHANGE" "wifi_to_1mbit"
+    run_tcp_transfer "${run_id}_tcp" "TC7_BW_CHANGE" "wifi_to_1mbit" &
+    client_pid=$!
+    sleep 0.25
+    ./scripts/netem_profile.sh bw_low "$seed"
+    wait "$client_pid" || true
+  fi
+done
 # TC6: Isolated security verification (UDP tampered/replay + TCP untrusted cert)
 ./scripts/netem_profile.sh clear
 if [[ "$MODE" == "udp" || "$MODE" == "both" ]]; then
