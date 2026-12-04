@@ -126,7 +126,17 @@ public class ServerLauncher {
                     clearScreen();
                     System.out.println("Starting TCP server...");
 
-                    import tcp.TcpReceiver;
+                    try {
+                        TcpReceiver server = TcpReceiver.start(port, folder);
+                        System.out.println("TCP server is running.");
+                        System.out.println("Press Enter to stop the server.");
+                        in.nextLine();
+
+                        server.stop();
+
+                    } catch (Exception e) {
+                        System.out.println("TCP server error: " + e.getMessage());
+                    }
 
                 }
 
