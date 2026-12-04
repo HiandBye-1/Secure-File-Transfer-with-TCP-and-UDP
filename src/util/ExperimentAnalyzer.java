@@ -167,6 +167,14 @@ public class ExperimentAnalyzer {
             if ("TRANSFER_SUMMARY".equals(recordType)) {
                 String testCase = rec.getOrDefault("test_case", "UNKNOWN");
                 String role = rec.getOrDefault("role", "");
+                if ("TC6_SECURITY_ISOLATED".equals(testCase)) {
+                    if ("CLIENT".equalsIgnoreCase(role) && !"SUCCESS".equalsIgnoreCase(rec.getOrDefault("status", ""))) {
+                        securityEvents
+                                .computeIfAbsent(protocol, p -> new TreeMap<>())
+                                .merge("UNTRUSTED_CERT_OR_TRANSFER_REJECTED", 1, Integer::sum);
+                    }
+                    continue;
+                }
                 String key = testCase + "|" + protocol;
 
                 GroupBucket b = groups.computeIfAbsent(key, k -> new GroupBucket(testCase, protocol));
@@ -196,11 +204,13 @@ public class ExperimentAnalyzer {
                     b.serverTamperedRejected += parseLong(rec.get("tampered_rejected"));
                     b.serverReplayedRejected += parseLong(rec.get("replayed_rejected"));
                 }
-            } else if ("EVENT".equals(recordType)) {
+            }  else if ("EVENT".equals(recordType)) {
                 String eventType = rec.getOrDefault("event_type", "UNKNOWN_EVENT");
-                securityEvents
-                        .computeIfAbsent(protocol, p -> new TreeMap<>())
-                        .merge(eventType, 1, Integer::sum);
+                if (!"DUPLICATE_PACKET_IGNORED".equals(eventType)) {
+                    securityEvents
+                    .computeIfAbsent(protocol, p -> new TreeMap<>())
+                    .merge(eventType, 1, Integer::sum);
+                }
             }
         }
 
