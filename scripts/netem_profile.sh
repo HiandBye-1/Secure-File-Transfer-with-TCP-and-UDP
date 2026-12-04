@@ -31,6 +31,9 @@ case "$PROFILE" in
   cellular)
     for c in "${CONTAINERS[@]}"; do apply_qdisc "$c" 10 60 1.5; done
     ;;
+    bw_low)
+    for c in "${CONTAINERS[@]}"; do apply_qdisc "$c" 1 15 1.0; done
+    ;;
   blackhole)
     for c in "${CONTAINERS[@]}"; do
       docker exec "$c" tc qdisc replace dev eth0 root netem loss 100%
