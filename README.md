@@ -1,19 +1,44 @@
-# Secure File Transfer
+# Secure File Transfer with TCP and UDP
+
+A Java-based client-server application that supports secure file transfers using TCP and UDP.
+
+## Features
+
+- TCP file transfer secured with TLS 1.3.
+- UDP file transfer secured with AES-GCM encryption.
+- Application-layer acknowledgments and retransmissions for UDP.
+- SHA-256 file integrity verification.
+- Interactive client and server menus.
 
 ## Requirements
-- Java JDK 25 or later
-- Git
+
+- Java JDK 21 or later — [Download Java JDK](https://adoptium.net/).
+
+After installation, open a terminal and verify that Java is available:
+
+```bash
+java -version
+javac -version
+```
+
+If the commands are not recognized, ensure Java is added to your system PATH.
 
 ## Setup
 
-1. Clone the repository:
+### 1. Download the project
+
+Download the repository by selecting **Code → Download ZIP** on GitHub.
+
+Extract the ZIP file and open a terminal inside the extracted project directory.
+
+Alternatively, if Git is installed:
 
 ```bash
 git clone https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.git
 cd Secure-File-Transfer-with-TCP-and-UDP
 ```
 
-2. Compile the project:
+### 2. Compile the project
 
 **Windows (PowerShell):**
 
@@ -29,35 +54,58 @@ mkdir -p out
 javac -d out $(find src -name "*.java")
 ```
 
-## Running
+## Running the Application
 
-Start the server in Terminal 1:
+Open two separate terminals inside the project directory.
 
-```powershell
+**Terminal 1 — Server:**
+
+```bash
 java -cp out FrontEnd.ServerLauncher
 ```
 
-Start the client in Terminal 2:
+**Terminal 2 — Client:**
 
-```powershell
+```bash
 java -cp out FrontEnd.MainMenu
 ```
 
-Start the server before initiating a client transfer.
+Always start the server before initiating a client transfer.
 
 ## Usage
 
-- Select TCP or UDP from the client menu.
-- Default port: `5000`.
-- Default destination folder: `received`.
-- The destination folder is created automatically if it does not exist.
-- UDP requires the same shared passphrase on both the client and server.
-- Use `localhost` for local testing.
-- Enter the file path without surrounding quotation marks.
+### Server Configuration
+
+1. Select UDP or TCP.
+2. Enter a port number or press Enter to use `5000`.
+3. Enter a destination folder or press Enter to use `received`.
+4. For UDP, enter a shared passphrase.
+
+### Client Configuration
+
+1. Enter the server's IP address or press Enter to use `localhost`.
+2. Enter the same port number as the server.
+3. Enter the absolute path of an existing file without quotation marks.
+4. Select the same transfer protocol as the server.
+5. For UDP, enter the same shared passphrase.
+
+Received files are saved in the server's destination folder, which is created automatically if it does not exist.
+
+## TCP Security
+
+The TCP server automatically generates a TLS certificate at:
+
+```text
+certs/tcp-server.crt
+```
+
+No additional certificate configuration is required when running both the client and server from the same project directory.
+
+When using separate computers, securely copy the generated certificate to the client's `certs` directory. Repeat this whenever the TCP server generates a new certificate.
 
 ## File Integrity Verification
 
-After a successful transfer, compare the SHA-256 hashes of the original and received files to verify that the file was transferred without corruption.
+The application uses SHA-256 to verify file integrity during transfers. Users can also manually compare the original and received files.
 
 **Windows (PowerShell):**
 
@@ -73,19 +121,4 @@ shasum -a 256 /path/to/original/file
 shasum -a 256 ./received/filename
 ```
 
-The two SHA-256 hash values should be identical. If they differ, the received file does not match the original.
-
-## Project Status
-
-## Running Automated Tests
-
-Run the JUnit 5 test suite (UDP security, UDP reliability/fault injection, protocol models, and input validation) from the repository root:
-
-```bash
-chmod +x scripts/run_tests.sh
-./scripts/run_tests.sh
-
-**Note:** TCP and UDP integration is still in progress.
-- UDP implementation and frontend integration: In testing.
-- TCP implementation and integration: In progress.
-- Automated testing and network performance evaluation: Pending.
+Both SHA-256 hashes should be identical.
