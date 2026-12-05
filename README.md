@@ -1,35 +1,38 @@
+
 # Secure File Transfer with TCP and UDP
 
-A Java-based client-server application that supports secure file transfers using TCP and UDP.
+A Java-based client-server application that supports secure and reliable file transfers using TCP and UDP.
 
 ## Features
 
 - TCP file transfer secured with TLS 1.3.
-- UDP file transfer secured with AES-GCM encryption.
-- Application-layer acknowledgments and retransmissions for UDP.
+- UDP file transfer secured with AES-256-GCM.
+- UDP acknowledgments, sequence numbers, and retransmissions.
 - SHA-256 file integrity verification.
+- Replay and tampering protection.
+- Multiple client connections.
 - Interactive client and server menus.
+- Automated testing and network performance evaluation.
 
 ## Requirements
 
-- Java JDK 21 or later — [Download Java JDK](https://adoptium.net/).
+- Java JDK 17 or later — [Download Java JDK](https://adoptium.net/).
+- Docker with Docker Compose (optional, for network experiments only).
 
-After installation, open a terminal and verify that Java is available:
+Verify Java installation:
 
 ```bash
 java -version
 javac -version
 ```
 
-If the commands are not recognized, ensure Java is added to your system PATH.
+Ensure Java is added to your system PATH.
 
 ## Setup
 
-### 1. Download the project
+### 1. Download the Project
 
-Download the repository by selecting **Code → Download ZIP** on GitHub.
-
-Extract the ZIP file and open a terminal inside the extracted project directory.
+Download the repository using **Code → Download ZIP**, extract it, and open a terminal inside the project directory.
 
 Alternatively, if Git is installed:
 
@@ -38,7 +41,7 @@ git clone https://github.com/HiandBye-1/Secure-File-Transfer-with-TCP-and-UDP.gi
 cd Secure-File-Transfer-with-TCP-and-UDP
 ```
 
-### 2. Compile the project
+### 2. Compile the Project
 
 **Windows (PowerShell):**
 
@@ -70,26 +73,26 @@ java -cp out FrontEnd.ServerLauncher
 java -cp out FrontEnd.MainMenu
 ```
 
-Always start the server before initiating a client transfer.
+Always start the server before initiating a transfer.
 
 ## Usage
 
-### Server Configuration
+### Server
 
-1. Select UDP or TCP.
-2. Enter a port number or press Enter to use `5000`.
+1. Select TCP or UDP.
+2. Enter a port or press Enter to use `5000`.
 3. Enter a destination folder or press Enter to use `received`.
 4. For UDP, enter a shared passphrase.
 
-### Client Configuration
+### Client
 
 1. Enter the server's IP address or press Enter to use `localhost`.
-2. Enter the same port number as the server.
+2. Enter the server's port.
 3. Enter the absolute path of an existing file without quotation marks.
-4. Select the same transfer protocol as the server.
+4. Select the same protocol as the server.
 5. For UDP, enter the same shared passphrase.
 
-Received files are saved in the server's destination folder, which is created automatically if it does not exist.
+Successfully verified files are saved in the server's designated directory.
 
 ## TCP Security
 
@@ -99,13 +102,13 @@ The TCP server automatically generates a TLS certificate at:
 certs/tcp-server.crt
 ```
 
-No additional certificate configuration is required when running both the client and server from the same project directory.
+No additional configuration is required when both applications run from the same project directory.
 
-When using separate computers, securely copy the generated certificate to the client's `certs` directory. Repeat this whenever the TCP server generates a new certificate.
+When using separate computers, securely copy the generated certificate into the client's `certs` directory. Repeat this whenever the server generates a new certificate.
 
 ## File Integrity Verification
 
-The application uses SHA-256 to verify file integrity during transfers. Users can also manually compare the original and received files.
+The application automatically verifies transferred files using SHA-256. Users can also manually compare file hashes.
 
 **Windows (PowerShell):**
 
@@ -121,43 +124,56 @@ shasum -a 256 /path/to/original/file
 shasum -a 256 ./received/filename
 ```
 
-The two SHA-256 hash values should be identical. If they differ, the received file does not match the original.
+Both hashes should be identical.
 
-## Project Status
+## Automated Testing (Optional)
 
-## Running Automated Tests
+JUnit 5 tests cover TCP and UDP transfers, concurrent clients, file integrity, packet loss, retransmissions, security, failure handling, and input validation.
 
-Run the JUnit 5 test suite (UDP security, UDP reliability/fault injection, protocol models, and input validation) from the repository root:
+Run from the repository root using a Bash-compatible terminal:
 
 ```bash
 chmod +x scripts/run_tests.sh
 ./scripts/run_tests.sh
+```
 
-## Reproducing Tests & Network Experiments
+Test reports are generated in `results/test-reports/`.
 
-### Prerequisites
-- **Core App, Unit Tests, & Analyzer:** JDK 17+ (no external Java dependencies, no Docker required).
-- **Automated Network Experiments (`tc netem`):** Docker Desktop running (builds an isolated 2-container Linux testbed with `iproute2` and `iperf3`).
+## Network Experiments (Optional)
 
-# 1 Run Unit & Integration Tests
+Requires Docker with Docker Compose and a Bash-compatible terminal.
+
+The experiment suite evaluates TCP and UDP under different bandwidth, latency, packet loss, network interruption, and competing traffic conditions.
+
+**Quick test:**
+
 ```bash
-./scripts/run_tests.sh
+MODE=both REPS=1 ./scripts/run_experiments.sh
+./scripts/analyze_results.sh
+```
 
-#2
-# Quick 1-repetition smoke test (~1 min)
-MODE=both REPS=1 ./scripts/run_experiments.sh && ./scripts/analyze_results.sh
+**Full benchmark (60 file transfers):**
 
-# Full 5-repetition benchmark suite (~4–5 min; reproduces docs/results/)
-MODE=both REPS=5 ./scripts/run_experiments.sh && ./scripts/analyze_results.sh
+```bash
+MODE=both REPS=5 ./scripts/run_experiments.sh
+./scripts/analyze_results.sh
+```
 
-Outputs: Raw logs are written to results/experiments/experiments.jsonl and competing_tcp.csv; tables and PNG charts are generated in results/experiments/analysis/.
+Generated results:
 
-Supported modes: MODE=udp, MODE=tcp, or MODE=both (default: udp, REPS=5).
+- Raw logs: `results/experiments/`
+- Summary tables and graphs: `results/experiments/analysis/`
 
-Cleanup: The harness automatically resets tc netem rules and stops containers on exit. To halt manually at any time, run ./scripts/stop_all.sh
+Published benchmark results are available in [docs/results/](docs/results/).
 
-**Note:** TCP and UDP integration is still in progress.
-- UDP implementation and frontend integration: In testing.
-- TCP implementation and integration: In progress.
-- Automated testing and network performance evaluation: Pending.
-Both SHA-256 hashes should be identical.
+To manually stop the experiment environment:
+
+```bash
+./scripts/stop_all.sh
+```
+
+## Project Results
+
+- 60/60 successful file transfers with SHA-256 verification.
+- All four tested security attack probes rejected.
+- TCP and UDP performance evaluated across six network scenarios.
