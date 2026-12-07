@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Jupiter" tests="24" skipped="0" failures="0" errors="0" time="29.967" hostname="Davids-MacBook-Air.local" timestamp="2026-12-04T12:15:55">
+<properties>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="/"/>
+<property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+<property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+<property name="java.class.path" value="lib/junit-platform-console-standalone-1.11.4.jar"/>
+<property name="java.class.version" value="61.0"/>
+<property name="java.home" value="/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home"/>
+<property name="java.io.tmpdir" value="/var/folders/0j/gwlt_wpd6d304s7llcr5m7mw0000gn/T/"/>
+<property name="java.library.path" value="/Users/davidvaldez/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+<property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+<property name="java.runtime.version" value="17.0.20.1+1"/>
+<property name="java.specification.maintenance.version" value="1"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="17"/>
+<property name="java.vendor" value="Eclipse Adoptium"/>
+<property name="java.vendor.url" value="https://adoptium.net/"/>
+<property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+<property name="java.vendor.version" value="Temurin-17.0.20.1+1"/>
+<property name="java.version" value="17.0.20.1"/>
+<property name="java.version.date" value="2026-08-18"/>
+<property name="java.vm.compressedOopsMode" value="Zero based"/>
+<property name="java.vm.info" value="mixed mode"/>
+<property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="17"/>
+<property name="java.vm.vendor" value="Eclipse Adoptium"/>
+<property name="java.vm.version" value="17.0.20.1+1"/>
+<property name="jdk.debug" value="release"/>
+<property name="junit.docs.version" value="1.11.4"/>
+<property name="line.separator" value="&#10;"/>
+<property name="native.encoding" value="UTF-8"/>
+<property name="os.arch" value="x86_64"/>
+<property name="os.name" value="Mac OS X"/>
+<property name="os.version" value="26.6.2"/>
+<property name="path.separator" value=":"/>
+<property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/lib"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+<property name="sun.java.command" value="lib/junit-platform-console-standalone-1.11.4.jar execute --class-path out/main:out/test --scan-class-path --reports-dir=results/test-reports --details=verbose"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="UTF-8"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="sun.stderr.encoding" value="UTF-8"/>
+<property name="sun.stdout.encoding" value="UTF-8"/>
+<property name="user.country" value="US"/>
+<property name="user.dir" value="/Users/davidvaldez/Secure-File-Transfer-with-TCP-and-UDP"/>
+<property name="user.home" value="/Users/davidvaldez"/>
+<property name="user.language" value="en"/>
+<property name="user.name" value="davidvaldez"/>
+<property name="user.timezone" value="America/New_York"/>
+</properties>
+<testcase name="stopsCleanlyWhenServerDisconnectsMidTransfer(Path)" classname="TcpTransferTest" time="3.009">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:TcpTransferTest]/[method:stopsCleanlyWhenServerDisconnectsMidTransfer(java.nio.file.Path)]
+display-name: stopsCleanlyWhenServerDisconnectsMidTransfer(Path)
+]]></system-out>
+</testcase>
+<testcase name="escapesSpecialCharactersAndHandlesZeroBoundaries(Path)" classname="StructuredLoggerTest" time="0.006">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:StructuredLoggerTest]/[method:escapesSpecialCharactersAndHandlesZeroBoundaries(java.nio.file.Path)]
+display-name: escapesSpecialCharactersAndHandlesZeroBoundaries(Path)
+]]></system-out>
+</testcase>
+<testcase name="rejectsTamperedCiphertextTamperedSessionIdWrongKeyAndTruncatedPacket()" classname="UdpCryptoSecurityTest" time="0.005">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:rejectsTamperedCiphertextTamperedSessionIdWrongKeyAndTruncatedPacket()]
+display-name: rejectsTamperedCiphertextTamperedSessionIdWrongKeyAndTruncatedPacket()
+]]></system-out>
+</testcase>
+<testcase name="supportsTwoConcurrentClients(Path)" classname="TcpTransferTest" time="1.465">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:TcpTransferTest]/[method:supportsTwoConcurrentClients(java.nio.file.Path)]
+display-name: supportsTwoConcurrentClients(Path)
+]]></system-out>
+</testcase>
+<testcase name="senderFailsCleanlyWithWrongPassphrase(Path)" classname="UdpCryptoSecurityTest" time="5.362">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:senderFailsCleanlyWithWrongPassphrase(java.nio.file.Path)]
+display-name: senderFailsCleanlyWithWrongPassphrase(Path)
+]]></system-out>
+</testcase>
+<testcase name="writesValidJsonlSummaryAndDerivedMetrics(Path)" classname="StructuredLoggerTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:StructuredLoggerTest]/[method:writesValidJsonlSummaryAndDerivedMetrics(java.nio.file.Path)]
+display-name: writesValidJsonlSummaryAndDerivedMetrics(Path)
+]]></system-out>
+</testcase>
+<testcase name="normalSecureBinaryTransferMatchesSha256(Path)" classname="TcpTransferTest" time="1.01">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:TcpTransferTest]/[method:normalSecureBinaryTransferMatchesSha256(java.nio.file.Path)]
+display-name: normalSecureBinaryTransferMatchesSha256(Path)
+]]></system-out>
+</testcase>
+<testcase name="receiverRejectsStaleStartReplayAndUnknownSessionReplay(Path)" classname="UdpCryptoSecurityTest" time="0.819">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:receiverRejectsStaleStartReplayAndUnknownSessionReplay(java.nio.file.Path)]
+display-name: receiverRejectsStaleStartReplayAndUnknownSessionReplay(Path)
+]]></system-out>
+</testcase>
+<testcase name="encryptDecryptRoundTripAndFreshIv()" classname="UdpCryptoSecurityTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:encryptDecryptRoundTripAndFreshIv()]
+display-name: encryptDecryptRoundTripAndFreshIv()
+]]></system-out>
+</testcase>
+<testcase name="concurrentLoggingProducesIntactJsonlLines(Path)" classname="StructuredLoggerTest" time="0.029">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:StructuredLoggerTest]/[method:concurrentLoggingProducesIntactJsonlLines(java.nio.file.Path)]
+display-name: concurrentLoggingProducesIntactJsonlLines(Path)
+]]></system-out>
+</testcase>
+<testcase name="serverConfigDefaultsAndSetters()" classname="ProtocolAndValidationTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:ProtocolAndValidationTest]/[method:serverConfigDefaultsAndSetters()]
+display-name: serverConfigDefaultsAndSetters()
+]]></system-out>
+</testcase>
+<testcase name="handlesPartialReadsAndWritesAcrossOddSizes(Path)" classname="TcpTransferTest" time="2.658">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:TcpTransferTest]/[method:handlesPartialReadsAndWritesAcrossOddSizes(java.nio.file.Path)]
+display-name: handlesPartialReadsAndWritesAcrossOddSizes(Path)
+]]></system-out>
+</testcase>
+<testcase name="stopsCleanlyWhenReceiverIsUnreachable(Path)" classname="UdpReliabilityTest" time="5.356">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpReliabilityTest]/[method:stopsCleanlyWhenReceiverIsUnreachable(java.nio.file.Path)]
+display-name: stopsCleanlyWhenReceiverIsUnreachable(Path)
+]]></system-out>
+</testcase>
+<testcase name="validationFilePathNormalAndBoundaryCases(Path)" classname="ProtocolAndValidationTest" time="0.004">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:ProtocolAndValidationTest]/[method:validationFilePathNormalAndBoundaryCases(java.nio.file.Path)]
+display-name: validationFilePathNormalAndBoundaryCases(Path)
+]]></system-out>
+</testcase>
+<testcase name="recoversFromDataLossAckLossDuplicateAndTamperedPacket(Path)" classname="UdpReliabilityTest" time="1.516">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpReliabilityTest]/[method:recoversFromDataLossAckLossDuplicateAndTamperedPacket(java.nio.file.Path)]
+display-name: recoversFromDataLossAckLossDuplicateAndTamperedPacket(Path)
+]]></system-out>
+</testcase>
+<testcase name="recoversFromThreeSecondInterruptionMidTransfer(Path)" classname="UdpReliabilityTest" time="3.58">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpReliabilityTest]/[method:recoversFromThreeSecondInterruptionMidTransfer(java.nio.file.Path)]
+display-name: recoversFromThreeSecondInterruptionMidTransfer(Path)
+]]></system-out>
+</testcase>
+<testcase name="receiverSanitizesPathTraversalFileName(Path)" classname="UdpCryptoSecurityTest" time="0.497">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:receiverSanitizesPathTraversalFileName(java.nio.file.Path)]
+display-name: receiverSanitizesPathTraversalFileName(Path)
+]]></system-out>
+</testcase>
+<testcase name="validationDirectoryNormalCreationAndInvalidCases(Path)" classname="ProtocolAndValidationTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:ProtocolAndValidationTest]/[method:validationDirectoryNormalCreationAndInvalidCases(java.nio.file.Path)]
+display-name: validationDirectoryNormalCreationAndInvalidCases(Path)
+]]></system-out>
+</testcase>
+<testcase name="validationPortBoundaries()" classname="ProtocolAndValidationTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:ProtocolAndValidationTest]/[method:validationPortBoundaries()]
+display-name: validationPortBoundaries()
+]]></system-out>
+</testcase>
+<testcase name="rejectsServerWithUntrustedCertificate(Path)" classname="TcpTransferTest" time="2.356">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:TcpTransferTest]/[method:rejectsServerWithUntrustedCertificate(java.nio.file.Path)]
+display-name: rejectsServerWithUntrustedCertificate(Path)
+]]></system-out>
+</testcase>
+<testcase name="receiverRejectsSha256MismatchAndDoesNotSaveFile(Path)" classname="UdpCryptoSecurityTest" time="0.504">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:receiverRejectsSha256MismatchAndDoesNotSaveFile(java.nio.file.Path)]
+display-name: receiverRejectsSha256MismatchAndDoesNotSaveFile(Path)
+]]></system-out>
+</testcase>
+<testcase name="receiverIgnoresOutOfOrderFutureSequenceAndCompletesTransfer(Path)" classname="UdpCryptoSecurityTest" time="0.933">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpCryptoSecurityTest]/[method:receiverIgnoresOutOfOrderFutureSequenceAndCompletesTransfer(java.nio.file.Path)]
+display-name: receiverIgnoresOutOfOrderFutureSequenceAndCompletesTransfer(Path)
+]]></system-out>
+</testcase>
+<testcase name="normalAndBoundaryBinaryTransfersMatchSha256(Path)" classname="UdpReliabilityTest" time="0.621">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:UdpReliabilityTest]/[method:normalAndBoundaryBinaryTransfersMatchSha256(java.nio.file.Path)]
+display-name: normalAndBoundaryBinaryTransfersMatchSha256(Path)
+]]></system-out>
+</testcase>
+<testcase name="protocolEnumsAndMessageModels()" classname="ProtocolAndValidationTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:ProtocolAndValidationTest]/[method:protocolEnumsAndMessageModels()]
+display-name: protocolEnumsAndMessageModels()
+]]></system-out>
+</testcase>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]
+display-name: JUnit Jupiter
+]]></system-out>
+</testsuite>
